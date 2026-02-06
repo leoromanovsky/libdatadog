@@ -304,9 +304,16 @@ jobs:
           name: release-dispatch-data
           path: /tmp
 
+
+      - uses: DataDog/dd-octo-sts-action@acaa02eee7e3bb0839e4272dacb37b8f3b58ba80 # v1.0.3
+        id: octo-sts
+        with:
+          scope: DataDog/libdatadog
+          policy: self.write.pr
+
       - name: Create a PR
         env:
-          GITHUB_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.octo-sts.outputs.token }}
         run: |
           BRANCH_NAME="${{ needs.cargo-release.outputs.branch_name }}"
                     
